@@ -5,7 +5,6 @@ ARG BUILD_REF
 ARG BUILD_VERSION
 ARG BUILD_FROM
 ARG S6_OVERLAY_VERSION
-ARG JEMALLOC_VERSION
 ARG BASHIO_VERSION
 ARG TEMPIO_VERSION
 
@@ -14,7 +13,6 @@ FROM ${BUILD_FROM:-x} AS builder
 # Re-set build arguments after FROM
 ARG BUILD_ARCH
 ARG S6_OVERLAY_VERSION
-ARG JEMALLOC_VERSION
 ARG BASHIO_VERSION
 ARG TEMPIO_VERSION
 
@@ -118,18 +116,17 @@ SHELL ["/bin/ash", "-o", "pipefail", "-c"]
 
 # Install runtime dependencies
 RUN set -x \
+    && apk upgrade --no-cache \
     && apk add --no-cache \
         nginx~${NGINX_VERSION} \
         nginx-mod-http-brotli~${NGINX_VERSION} \
         wireguard-tools \
-        openresolv \
         openssl \
         bash \
         bind-tools \
         ca-certificates \
         curl \
         jq \
-        libstdc++ \
         tzdata \
         xz \
         python3 \
@@ -152,7 +149,8 @@ RUN S6_ARCH=$(cat /s6_arch) \
     && tar Jxvf /s6-overlay/s6-overlay-noarch.tar.xz -C / \
     && tar Jxvf /s6-overlay/s6-overlay-symlinks-arch.tar.xz -C / \
     && tar Jxvf /s6-overlay/s6-overlay-symlinks-noarch.tar.xz -C / \
-    && rm -rf /s6-overlay /s6_arch
+    && rm -rf /s6-overlay /s6_arch \
+    && apk del --no-cache xz
 
 # Copy tempio from builder stage
 COPY --from=builder /tempio/tempio /usr/bin/tempio
@@ -165,7 +163,7 @@ RUN pip3 install --no-cache-dir --break-system-packages --root-user-action=ignor
     # Bashio installation
     && ln -s /usr/lib/bashio/bashio /usr/bin/bashio \
     # Remove redundant python files and internal python cache
-    && rm -rf /usr/lib/python3*/site-packages/pip* \
+    && apk del --no-cache py3-pip \
     && find /usr/lib/python3*/site-packages -name "tests" -type d -exec rm -rf {} \; 2>/dev/null || true \
     && find /usr/lib/python3*/site-packages -name "*.py" | while read f; do if [ -f "${f}c" ]; then rm "$f"; fi; done
 

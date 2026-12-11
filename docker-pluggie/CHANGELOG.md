@@ -1,9 +1,33 @@
+## v0.8.4
+
+- fix: a renewed certificate is used right away (no restart needed, no false "certificate mismatch")
+- Let's Encrypt settings: new default key ECDSA P-384 (applied at the next renewal); "Renew certificate now" (max 3x in 7 days)
+- TLS 1.2 can be turned off (in the app or in your Pluggie account)
+- client certificates (mTLS): ECDSA P-384, "Regenerate CA" and "Remove old CA"
+- the certificate check reports the expiry date to Pluggie
+- the Basic Authentication notice for Home Assistant points to mTLS
+- fix: Advanced Settings stay open after a page reload
+- fix: no false "DNS record is not valid" error when the DNS server does not answer
+- fix: the client certificate password dialog is readable in the dark theme
+- fix: Basic Authentication failed with the restricted container capabilities from the documentation
+- removed unused packages (jemalloc, xz, py3-pip)
+
+<!-- -->
+
+- bump versions:
+  - certbot 5.10.0 --> 5.11.0
+  - nginx 1.30.8 --> 1.30.9 (security: 6 CVEs)
+  - Alpine packages (security: busybox, zlib, sqlite, python3)
+
+
 ## v0.8.3
 
 - post-quantum encryption (X25519MLKEM768): the app talks to the Pluggie servers only over post-quantum TLS
 - your Pluggie address offers post-quantum TLS first to browsers that support it
 - cleaner log: certificate (certbot) messages appear in the app log format, details only at debug level
 - minor change: the app reads its stored WireGuard key in a way that keeps working on future Python versions (existing keys stay the same)
+
+<!-- -->
 
 - bump versions:
   - cryptography 50.0.2 --> 51.0.1
@@ -19,6 +43,8 @@
 
 - the connection repairs itself when your internet provider's NAT (e.g. CGNAT) starts dropping most packets: Pluggie asks the app to move to a new UDP port, without a restart
 - a broken connection is noticed sooner and first repaired by moving to a new UDP port; the connection is restarted only if that does not help
+
+<!-- -->
 
 - bump versions:
   - nginx 1.30.6 --> 1.30.7
@@ -62,6 +88,8 @@
 - move tiborgres --> pluggieio repo, maintainer support@pluggie.net, drop codenotary
 - replace https://pluggie.net links with https://pluggie.io
 
+<!-- -->
+
 - bump versions:
   - cryptography 50.0.1 --> 50.0.2
 
@@ -69,6 +97,8 @@
 ## v0.6.0
 
 - more reliable tunnel health check, fewer unnecessary reconnects
+
+<!-- -->
 
 - bump versions:
   - cryptography 49.0.0 --> 50.0.1
@@ -84,6 +114,8 @@
 
 - regenerate WireGuard keypair when access key is changed to prevent public key collision on server
 
+<!-- -->
+
 - bump versions:
   - cryptography 48.0.1 --> 49.0.0
   - certbot 5.6.0 --> 5.7.0
@@ -93,6 +125,8 @@
 
 - fallback to default apiserver when configured one rejects the key; clipboard copy works on HA ingress HTTP
 
+<!-- -->
+
 - bump versions:
   - alpine 3.23 --> 3.24
 
@@ -100,6 +134,8 @@
 ## v0.5.5
 
 - security fixes and improvements
+
+<!-- -->
 
 - bump versions:
   - cryptography 48.0.0 --> 48.0.1
@@ -110,6 +146,8 @@
 
 - skip certbot startup call when certificate is still valid; periodic renewal added for long-running instances
 
+<!-- -->
+
 - bump versions:
   - cryptography 47.0.0 --> 48.0.0
 
@@ -117,6 +155,8 @@
 ## v0.5.3
 
 - cert verification triggered immediately after reconnect
+
+<!-- -->
 
 - bump versions:
   - cryptography 46.0.7 --> 47.0.0
@@ -134,6 +174,8 @@
 - bump versions:
   - certbot 5.4.0 --> 5.5.0
 
+<!-- -->
+
 - BREAKING CHANGE: dropped support for platforms armhf, armv7 and i386
   - PyPI does not provide pre-built `musllinux` wheels for `armv7` and `i386`
   - PyPI does not provide any pre-built wheels for `armhf` (ARMv6) at all
@@ -146,6 +188,8 @@
 
 - get python wheels directly from pypi not from home-assistant
 
+<!-- -->
+
 - bump versions:
   - alpinelinux 3.22 --> 3.23
   - cryptography 46.0.5 --> 46.0.6
@@ -155,8 +199,12 @@
 
 - lower S6_VERBOSITY log level 1 --> 0
 
+<!-- -->
+
 - bump versions:
   - certbot 5.3.1 --> 5.4.0
+
+<!-- -->
 
 - DEPRECATION NOTICE:
   - platforms armhf, armv7 and i386 are not supported in HomeAssistant anymore and will be removed in release 0.5.0. This does not affect the Docker Edition of Pluggie.
@@ -167,6 +215,8 @@
 - feature:
   - Added SSL certificate fingerprint verification with MITM detection, API reporting, and email alerts on mismatch
 
+<!-- -->
+
 - DEPRECATION NOTICE:
   - platforms armhf, armv7 and i386 are not supported in HomeAssistant anymore and will be removed in release 0.5.0 of HomeAssistant Edition of Pluggie. This does not affect this Docker Edition you are running.
 
@@ -175,6 +225,8 @@
 
 - bump versions:
   - wireguard-tools 0.5.3 --> 0.6.0
+
+<!-- -->
 
 - DEPRECATION NOTICE:
   - platforms armhf, armv7 and i386 are not supported in HomeAssistant anymore and will be removed in next release (0.5.0) of HomeAssistant Edition of Pluggie. This does not affect this Docker Edition you are running.
@@ -187,6 +239,8 @@
   - certbot 5.2.2 --> 5.3.1
 - fix warning class not being removed on validation success (Pluggie sidebar)
 
+<!-- -->
+
 - DEPRECATION NOTICE:
   - platforms armhf, armv7 and i386 are not supported in HomeAssistant anymore and will be removed in next release (0.5.0) of HomeAssistant Edition of Pluggie. This does not affect this Docker Edition you are running.
 
@@ -194,6 +248,9 @@
 ## v0.4.2
 
 - fix day/night view of Pluggie sidebar
+
+<!-- -->
+
 - bump versions:
   - certbot 5.1.0 --> 5.2.2
 
@@ -218,6 +275,9 @@
 ## v0.3.9
 
 - Dark Mode! :)
+
+<!-- -->
+
 - bump versions:
   - cryptography 46.0.2 --> 46.0.3
 
